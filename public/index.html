@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George words of the day</title>
+    <link rel = "stylesheet" href = "styles.css">
+</head>
+<body>
+    <h1> Welcome to geroge words of the day page </h1>
+    <p> Eberytime u vist we will shoe u a new word and it diefintion</p>
+    <p> This page jad been vistend <span id = 'hits'></span> times</p>
+    <p>
+        <a href = "/word.html">
+            View the word of the day
+
+        </a>
+    </p>
+</body>
+<script>
+    fetch('/hits')
+    .then(response => response.json())
+    .then(
+        data=>{
+            document.getElementById('hits').textContent=data.hits;
+        }
+    );
+</script>
+</html>
